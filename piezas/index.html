@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piezas · FORA</title>
+<meta name="description" content="Piezas de concreto hechas a mano en Guablid Taller, dentro de los viveros de FORA en Guachapala. Macetas, jarrones y volúmenes pensados desde el paisaje.">
+<meta property="og:title" content="Piezas · FORA">
+<meta property="og:description" content="Piezas que habitan el paisaje.">
+<meta name="theme-color" content="#231F20">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fora.css">
+<script>self.ModelViewerElement={meshoptDecoderLocation:"https://cdn.jsdelivr.net/npm/meshoptimizer@0.20.0/meshopt_decoder.js"}</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--piedra:#231F20;--crema:#F4EFE4;--suave:#E4DED2;--gris:#A9A397;--desc:#B8B2A6;--linea:rgba(244,239,228,.18);--amarillo:#F2DC32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--piedra);color:var(--crema);font-family:Inter,system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--amarillo);outline-offset:4px}
+.top{display:flex;justify-content:center;padding:40px 24px 0}
+.top img{height:30px;width:auto;display:block}
+/* la pieza: el único momento protagonista de la página */
+.pieza{position:relative;max-width:1180px;margin:clamp(24px,4vh,48px) auto 0;padding:0 24px}
+model-viewer{display:block;width:100%;height:clamp(420px,72vh,760px);background:transparent;--poster-color:transparent;--progress-bar-color:var(--gris);--progress-bar-height:1px}
+model-viewer:focus-visible{outline:1px solid var(--amarillo)}
+.ficha{position:absolute;left:24px;bottom:8px;font-size:12px;letter-spacing:.12em;color:var(--gris);line-height:1.9}
+.ficha b{display:block;font-weight:400;color:var(--crema);font-size:11px;letter-spacing:.34em;text-transform:uppercase}
+.otra{position:absolute;right:24px;bottom:8px;background:none;border:0;border-bottom:1px solid var(--linea);color:var(--gris);font:inherit;font-size:12px;letter-spacing:.12em;padding:6px 0;cursor:pointer;transition:color .3s,border-color .3s}
+.otra:hover{color:var(--crema);border-color:var(--crema)}
+main{max-width:1180px;margin:0 auto;padding:clamp(64px,10vh,120px) 24px 96px}
+.cab{display:grid;grid-template-columns:28px 1fr;gap:20px}
+.et{writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);align-self:start}
+h1{font-family:"Fora Display",Inter,sans-serif;font-weight:300;text-transform:lowercase;font-size:clamp(30px,3.4vw,40px);line-height:1.3;max-width:640px}
+h2{font-family:"Fora Display",Inter,sans-serif;font-weight:300;text-transform:lowercase;font-size:clamp(22px,2.2vw,28px);line-height:1.35;max-width:560px}
+.intro,.nota{font-size:13px;line-height:2.1;letter-spacing:.06em;color:var(--suave);max-width:520px;margin-top:28px}
+.datos{display:flex;gap:56px;flex-wrap:wrap;margin:56px 0 0 48px}
+.datos dt{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.datos dd{font-size:13px;letter-spacing:.04em;line-height:1.8;color:var(--suave);max-width:260px}
+.bloque{margin-top:clamp(72px,12vh,140px)}
+/* índice de formas: tipográfico, sin tarjetas */
+.formas{list-style:none;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));column-gap:48px;border-top:1px solid var(--linea)}
+.formas li{border-bottom:1px solid var(--linea)}
+.formas a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;padding:16px 0}
+.formas .n{font-size:15px;letter-spacing:.04em;color:var(--crema);transition:color .3s}
+.formas .m{font-size:12px;letter-spacing:.08em;color:var(--gris);white-space:nowrap}
+.formas a:hover .n{color:var(--amarillo)}
+.formas a:focus-visible{outline:1px solid var(--amarillo);outline-offset:2px}
+.ir{display:inline-block;margin-top:36px;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--crema);padding:12px 0;border-bottom:1px solid var(--amarillo);transition:color .3s}
+.ir:hover{color:var(--amarillo)}
+.lema{font-family:"Fora Display",Inter,sans-serif;text-transform:lowercase;font-size:clamp(17px,1.7vw,21px);line-height:1.6;color:var(--desc);margin-top:36px;max-width:420px}
+nav.pie{display:flex;justify-content:center;gap:36px;padding:0 24px 48px;flex-wrap:wrap}
+nav.pie a{font-size:12px;letter-spacing:.12em;color:var(--gris);padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s,color .3s}
+nav.pie a:hover{border-color:var(--linea);color:var(--crema)}
+@media(max-width:760px){
+  .cab{grid-template-columns:1fr;gap:16px}.et{writing-mode:horizontal-tb;transform:none}
+  .datos{margin-left:0;gap:32px}
+  model-viewer{height:min(118vw,560px)}
+  .ficha,.otra{position:static}
+  .pie-pieza{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-top:8px}
+  }
+@media(prefers-reduced-motion:reduce){.ir,.otra,.formas .n{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a href="/" aria-label="FORA, inicio"><img src="/logo-fora-palabra.svg" alt="Fora"></a></header>
+
+<div class="pieza">
+  <model-viewer id="mv" src="/piezas/espacio/modelos/maceta-granada-g-fibrocemento.glb" alt="Pieza de concreto en 3D, se puede girar" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" interaction-prompt="none" disable-zoom shadow-intensity="1" shadow-softness=".9" exposure="1.05" camera-orbit="30deg 78deg auto" loading="eager"></model-viewer>
+  <div class="pie-pieza">
+    <p class="ficha" aria-live="polite"><b id="fNom">Granada</b><span id="fMed">70 × 170 cm</span></p>
+    <button class="otra" type="button" id="otra">otra pieza</button>
+  </div>
+</div>
+
+<main>
+  <section class="cab">
+    <span class="et">piezas</span>
+    <div>
+      <h1>piezas que habitan el paisaje.</h1>
+      <p class="intro">En cada jardín llega un momento en que el paisaje pide algo más: una pieza que lo ordene, un volumen que reciba la luz, un punto donde detener la mirada. Pocas veces la encontrábamos hecha. Así que, dentro de nuestros viveros, abrimos un lugar para hacerla.</p>
+    </div>
+  </section>
+  <dl class="datos">
+    <div><dt>taller</dt><dd>Guablid Taller, en nuestros viveros de Guachapala</dd></div>
+    <div><dt>material</dt><dd>Concreto moldeado a mano</dd></div>
+    <div><dt>acabados</dt><dd>Pavona, Yagual, Jubones, Narrío y Vitrificado</dd></div>
+  </dl>
+
+  <section class="bloque cab">
+    <span class="et">taller</span>
+    <div>
+      <h2>un taller entre las plantas.</h2>
+      <p class="nota">Lo llamamos Guablid Taller, por el caserío vecino. Es nuestro lugar para probar: jugamos con texturas, mezclas y acabados, tallamos relieves, dejamos que el concreto tome el color de la tierra y miramos cómo cambia con la luz de la tarde. Lo que funciona se queda. Lo que no, nos enseña algo para la próxima pieza.</p>
+      <p class="nota">Estar rodeados de plantas cambia la manera de diseñar. Pensamos cada pieza con la planta que va a recibir y con el jardín donde va a vivir. Algunas crecen con su planta; otras se sostienen solas, como escultura, y el paisaje se vuelve su fondo.</p>
+      <p class="lema">cada pieza sale del molde a mano. por eso no hay dos iguales.</p>
+    </div>
+  </section>
+
+  <section class="bloque cab">
+    <span class="et">formas</span>
+    <div>
+      <h2>toca una pieza para verla de cerca.</h2>
+      <ul class="formas" id="formas"></ul>
+      <p class="nota">Cada una se abre con sus medidas y acabados, y puedes mirarla a escala real en tu espacio con la cámara del celular. Desde ahí también armas un proyecto y pides una cotización.</p>
+      <a class="ir" href="/piezas/espacio/">ver todo el catálogo</a>
+    </div>
+  </section>
+
+</main>
+
+<nav class="pie" aria-label="Pie de página">
+  <a href="/">Inicio</a>
+  <a href="https://www.instagram.com/fora_paisajismo/" rel="noopener">Instagram</a>
+  <a href="mailto:hola@forapaisaje.com">Escríbenos</a>
+</nav>
+
+<script>
+/* Una medida representativa de cada forma (la más alta), en el mismo orden del catálogo */
+const F=[
+  ['Organe','organe','organe_g_fibrocemento.glb',69,130],
+  ['Veneza','veneza','maceta_veneza_G.glb',56,71],
+  ['Sevilha','sevilha','sevilha-G.glb',80,93],
+  ['Ipe','ipe','maceta-fibrocemento-G.glb',44,61.5],
+  ['Granada','granada','maceta-granada-g-fibrocemento.glb',70,170],
+  ['Bacia','bacia','vaso-bacia-100x40.glb',100,40],
+  ['Dubai','dubai','maceta_dubai_G.glb',61,75],
+  ['Lilian','lilian','maceta-lilian-fibrocemento.glb',49,88],
+  ['Moscou','moscou','moscou.glb',59,73],
+  ['Jarro','jarro','jarro-g-fibrocemento.glb',50,72],
+  ['Egipto','egipto','maceta-egipto.glb',80,85],
+  ['Italia','italia','maceta-italia-g.glb',80,100],
+  ['Fonte Egipcio','fonte-egipcio','fonte-egipcio.glb',76,100]
+];
+const med=(d,h)=>`${String(d).replace('.',',')} × ${String(h).replace('.',',')} cm`;
+const mv=document.getElementById('mv'),ul=document.getElementById('formas');
+let actual=4;
+function mostrar(i){actual=i;const f=F[i];mv.src='/piezas/espacio/modelos/'+f[2];
+  document.getElementById('fNom').textContent=f[0];document.getElementById('fMed').textContent=med(f[3],f[4])}
+F.forEach(f=>{const li=document.createElement('li'),a=document.createElement('a');a.href='/piezas/espacio/?pieza='+f[1];
+  a.innerHTML=`<span class="n">${f[0]}</span><span class="m">${med(f[3],f[4])}</span>`;li.appendChild(a);ul.appendChild(li)});
+document.getElementById('otra').onclick=()=>mostrar((actual+1)%F.length);
+mostrar(4);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)mv.removeAttribute('auto-rotate');
+</script>
+</body>
+</html>
