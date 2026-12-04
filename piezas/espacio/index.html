@@ -6,6 +6,7 @@
 <title>Piezas en tu espacio · FORA</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#231F20">
+<link rel="stylesheet" href="/fora.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
@@ -13,7 +14,7 @@
 /* Identidad FORA: fondo piedra, crema, acento amarillo, Inter liviana.
    Un solo tema oscuro, elegido a propósito para que las piezas resalten como en una galería. */
 :root{
-  --fondo:#231F20; --plano:#2A2526; --elev:#322C2D; --linea:rgba(244,239,228,.12); --linea-2:rgba(244,239,228,.24);
+  --fondo:#231F20; --plano:rgba(244,239,228,.035); --elev:rgba(244,239,228,.07); --linea:rgba(244,239,228,.12); --linea-2:rgba(244,239,228,.24);
   --claro:#F4EFE4; --suave:rgba(244,239,228,.64); --tenue:rgba(244,239,228,.44);
   --acento:#F2DC32; --acento-suave:rgba(242,220,50,.14);
   --f:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -25,7 +26,7 @@ html,body{background:var(--fondo)}
 body{color:var(--claro);font-family:var(--f);font-weight:300;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
   padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
   padding-block:0 calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 28px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--fondo)}
+html::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--fondo)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:1px solid var(--acento);outline-offset:3px}
 .app{max-width:1120px;margin:0 auto}
@@ -93,7 +94,7 @@ p{margin:0}
 .cfg{display:grid;gap:24px}
 @media (min-width:900px){.cfg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:40px}.cfg .stage{position:sticky;top:84px}}
 .stage{display:flex;flex-direction:column;gap:10px;min-width:0}
-.viewer{position:relative;width:100%;aspect-ratio:1/1;max-width:100%;max-height:72vh;background:radial-gradient(ellipse at 50% 80%,#332D2E,#1E1A1B 70%);border-radius:3px;overflow:hidden}
+.viewer{position:relative;width:100%;aspect-ratio:1/1;max-width:100%;max-height:72vh;background:radial-gradient(ellipse at 50% 80%,rgba(244,239,228,.06),transparent 70%);border-radius:3px;overflow:hidden}
 model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
 .viewer .busy{position:absolute;right:14px;bottom:14px;font-size:11px;letter-spacing:.1em;color:var(--suave)}
 .viewer .dims{position:absolute;left:14px;top:14px;font-size:12px;letter-spacing:.06em;color:var(--claro);background:rgba(35,31,32,.6);padding:5px 10px;border-radius:2px;font-variant-numeric:tabular-nums}
@@ -162,7 +163,7 @@ model-viewer{width:100%;height:100%;--poster-color:transparent;background:transp
 .esp-medidas label.f{width:92px}
 .esp-medidas label.f input{min-height:40px}
 .esp-medidas .x,.esp-medidas .u{padding-bottom:11px;color:var(--suave);font-size:13px}
-.esp-stage{position:relative;width:100%;aspect-ratio:16/10;max-height:72vh;border-radius:3px;overflow:hidden;background:#2A2526;border:1px solid var(--linea)}
+.esp-stage{position:relative;width:100%;aspect-ratio:16/10;max-height:72vh;border-radius:3px;overflow:hidden;background:#231F20;border:1px solid var(--linea)}
 @media (max-width:640px){.esp-stage{aspect-ratio:4/5}}
 .esp-stage.drop{border-color:var(--acento);box-shadow:inset 0 0 0 1px var(--acento)}
 #espCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -907,7 +908,7 @@ const ESP={r:null,scene:null,cam3:null,camP:null,ctl:null,piso:null,objs:new Map
 const PISO_Y=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 function espInit(){if(ESP.r)return;const cv=$('#espCanvas');
   const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=THREE.SRGBColorSpace;
-  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.setClearColor(0x2A2526);ESP.r=r;
+  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.setClearColor(0x231F20);ESP.r=r;
   const sc=new THREE.Scene();ESP.scene=sc;sc.add(new THREE.HemisphereLight(0xffffff,0x6d7068,1.35));
   const dl=new THREE.DirectionalLight(0xffffff,2.3);dl.position.set(1.6,8,2.4);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);dl.shadow.bias=-.0004;dl.shadow.radius=4;sc.add(dl);sc.add(dl.target);ESP.dl=dl;
   ESP.cam3=new THREE.PerspectiveCamera(34,1,.05,200);ESP.camP=new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
